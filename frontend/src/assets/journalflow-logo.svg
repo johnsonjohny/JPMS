@@ -1,0 +1,13 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="jfGrad" x1="40" y1="40" x2="216" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0D9488"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="56" fill="url(#jfGrad)"/>
+  <path d="M56 88C79 72 104 72 128 88V176C104 160 79 160 56 176V88Z" fill="white" fill-opacity="0.96"/>
+  <path d="M200 88C177 72 152 72 128 88V176C152 160 177 160 200 176V88Z" fill="white" fill-opacity="0.9"/>
+  <path d="M92 126H126" stroke="#0D9488" stroke-width="10" stroke-linecap="round"/>
+  <path d="M152 126L172 146L200 116" stroke="#FB923C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

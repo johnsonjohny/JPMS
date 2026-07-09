@@ -1,3 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
 python-dotenv
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+email-validator
 google-genai
 pypdf

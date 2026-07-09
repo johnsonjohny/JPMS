@@ -25,7 +25,7 @@ function AdminAnalytics() {
   const fetchAnalytics = async () => {
     try {
       const res = await axios.get(
-        "http://127.0.0.1:8000/admin/analytics",
+        "https://jpms-2.onrender.com/admin/analytics",
         {
           headers: { Authorization: `Bearer ${token}` },
         }

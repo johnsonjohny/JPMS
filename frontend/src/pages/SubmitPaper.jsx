@@ -62,7 +62,7 @@ export default function SubmitPaper() {
 
     const loadAuthor = async () => {
       try {
-        const res = await axios.get("http://127.0.0.1:8000/auth/me", {
+        const res = await axios.get("https://jpms-2.onrender.com/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const fullName = res.data?.full_name || "";
@@ -168,7 +168,7 @@ export default function SubmitPaper() {
     try {
       setLoading(true);
       await axios.post(
-        "http://127.0.0.1:8000/papers/submit",
+        "https://jpms-2.onrender.com/papers/submit",
         formData,
         {
           headers: {

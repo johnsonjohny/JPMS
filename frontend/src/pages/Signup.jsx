@@ -26,7 +26,7 @@ export default function Signup() {
     setToast(null);
 
     try {
-      await axios.post("http://127.0.0.1:8000/auth/signup", {
+      await axios.post("https://jpms-2.onrender.com/auth/signup", {
         full_name: fullName,
         email,
         password,

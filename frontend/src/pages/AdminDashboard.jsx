@@ -50,7 +50,7 @@ export default function AdminDashboard() {
   const fetchPapers = async () => {
     try {
       const res = await axios.get(
-        "http://127.0.0.1:8000/admin/papers-with-reviewers",
+        "https://jpms-2.onrender.com/admin/papers-with-reviewers",
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setPapers(res.data);
@@ -69,7 +69,7 @@ export default function AdminDashboard() {
     const initDashboard = async () => {
       try {
         setLoading(true);
-        const userRes = await axios.get("http://127.0.0.1:8000/auth/me", {
+        const userRes = await axios.get("https://jpms-2.onrender.com/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setUser({ name: userRes.data.full_name });
@@ -95,7 +95,7 @@ export default function AdminDashboard() {
   const downloadReport = async (type) => {
     try {
       const res = await axios.get(
-        `http://127.0.0.1:8000/admin/reports/${type}.pdf`,
+        `https://jpms-2.onrender.com/admin/reports/${type}.pdf`,
         {
           headers: { Authorization: `Bearer ${token}` },
           responseType: "blob"
@@ -129,7 +129,7 @@ export default function AdminDashboard() {
           : prev
       );
       await axios.post(
-        `http://127.0.0.1:8000/admin/papers/${paperId}/ai-summary/regenerate`,
+        `https://jpms-2.onrender.com/admin/papers/${paperId}/ai-summary/regenerate`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );

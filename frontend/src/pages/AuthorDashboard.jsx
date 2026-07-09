@@ -55,7 +55,7 @@ export default function AuthorDashboard() {
         setLoading(true);
 
         // 1. Get User Profile
-        const userRes = await axios.get("http://127.0.0.1:8000/auth/me", {
+        const userRes = await axios.get("https://jpms-2.onrender.com/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setUser({
@@ -66,7 +66,7 @@ export default function AuthorDashboard() {
         });
 
         // 2. Get Author Papers
-        const papersRes = await axios.get("http://127.0.0.1:8000/papers/my", {
+        const papersRes = await axios.get("https://jpms-2.onrender.com/papers/my", {
           headers: { Authorization: `Bearer ${token}` },
         });
 

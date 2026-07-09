@@ -35,12 +35,12 @@ export default function DecisionHistoryModal({ paper, onClose }) {
 
         // ✅ 1. Select Correct API based on Role
         if (role === "AUTHOR") {
-          decisionUrl = `http://127.0.0.1:8000/papers/decision-history/${paper.paper_id}`;
-          reviewsUrl = `http://127.0.0.1:8000/papers/author/reviews/${paper.paper_id}`;
+          decisionUrl = `https://jpms-2.onrender.com/papers/decision-history/${paper.paper_id}`;
+          reviewsUrl = `https://jpms-2.onrender.com/papers/author/reviews/${paper.paper_id}`;
         } else {
           // ADMIN (or Reviewer viewing history)
-          decisionUrl = `http://127.0.0.1:8000/admin/decision-history/${paper.paper_id}`;
-          reviewsUrl = `http://127.0.0.1:8000/admin/paper-reviews/${paper.paper_id}`; 
+          decisionUrl = `https://jpms-2.onrender.com/admin/decision-history/${paper.paper_id}`;
+          reviewsUrl = `https://jpms-2.onrender.com/admin/paper-reviews/${paper.paper_id}`; 
         }
 
         // ✅ 2. Fetch Data Gracefully (One failure won't stop the other)

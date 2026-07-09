@@ -39,7 +39,7 @@ export default function AdminUsers() {
   // ================= FETCH USERS =================
   const fetchUsers = async () => {
     try {
-      const res = await axios.get("http://127.0.0.1:8000/admin/users", {
+      const res = await axios.get("https://jpms-2.onrender.com/admin/users", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setUsers(res.data);
@@ -65,7 +65,7 @@ export default function AdminUsers() {
 
     const fetchWorkload = async () => {
       try {
-        const res = await axios.get("http://127.0.0.1:8000/admin/reviewer-workload", {
+        const res = await axios.get("https://jpms-2.onrender.com/admin/reviewer-workload", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setReviewerWorkload(res.data || []);
@@ -108,7 +108,7 @@ export default function AdminUsers() {
   const toggleStatus = async (user) => {
     try {
       await axios.put(
-        `http://127.0.0.1:8000/admin/users/${user.user_id}/status`,
+        `https://jpms-2.onrender.com/admin/users/${user.user_id}/status`,
         null,
         {
           params: { is_active: !user.is_active }, // ✅ BOOLEAN (FIX)
@@ -136,7 +136,7 @@ export default function AdminUsers() {
 
     setDeletePending(true);
     try {
-      await axios.delete(`http://127.0.0.1:8000/admin/users/${userToDelete.user_id}`, {
+      await axios.delete(`https://jpms-2.onrender.com/admin/users/${userToDelete.user_id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

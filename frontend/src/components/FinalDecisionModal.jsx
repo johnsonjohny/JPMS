@@ -21,7 +21,7 @@ export default function FinalDecisionModal({ paper, onClose, refreshPapers }) {
 
     try {
       await axios.post(
-        "http://127.0.0.1:8000/admin/final-decision",
+        "https://jpms-2.onrender.com/admin/final-decision",
         {
           paper_id: paper.paper_id,
           decision,

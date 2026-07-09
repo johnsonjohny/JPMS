@@ -31,7 +31,7 @@ export default function Login() {
 
     try {
       const res = await axios.post(
-        "http://127.0.0.1:8000/auth/login",
+        "https://jpms-2.onrender.com/auth/login",
         { email, password }
       );
 
@@ -89,7 +89,7 @@ export default function Login() {
 
     setResetLoading(true);
     try {
-      await axios.post("http://127.0.0.1:8000/auth/reset-password", {
+      await axios.post("https://jpms-2.onrender.com/auth/reset-password", {
         email: resetEmail,
         old_password: resetOldPassword,
         new_password: resetPassword,

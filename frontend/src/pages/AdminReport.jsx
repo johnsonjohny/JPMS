@@ -11,7 +11,7 @@ function AdminReport() {
   const fetchReport = async () => {
     try {
       const res = await axios.get(
-        "http://127.0.0.1:8000/admin/report",
+        "https://jpms-2.onrender.com/admin/report",
         {
           headers: {
             Authorization: `Bearer ${token}`,

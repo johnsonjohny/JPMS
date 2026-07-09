@@ -41,7 +41,7 @@ export default function AuthorTimeline() {
     const fetchPapers = async () => {
       try {
         setLoadingPapers(true);
-        const res = await axios.get("http://127.0.0.1:8000/papers/my", {
+        const res = await axios.get("https://jpms-2.onrender.com/papers/my", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const list = res.data || [];
@@ -73,7 +73,7 @@ export default function AuthorTimeline() {
       setLoadingTimeline(true);
       try {
         const res = await axios.get(
-          `http://127.0.0.1:8000/papers/timeline/${selectedPaperId}`,
+          `https://jpms-2.onrender.com/papers/timeline/${selectedPaperId}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         setTimeline(Array.isArray(res.data) ? res.data : []);

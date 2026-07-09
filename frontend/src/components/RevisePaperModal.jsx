@@ -25,7 +25,7 @@ export default function RevisePaperModal({ paper, onClose, onSuccess }) {
       formData.append("file", file);
 
       await axios.post(
-        `http://127.0.0.1:8000/papers/revise/${paper.paper_id}`,
+        `https://jpms-2.onrender.com/papers/revise/${paper.paper_id}`,
         formData,
         {
           headers: {

@@ -110,7 +110,7 @@ export default function ReviewerDashboard() {
 
   const loadAssignedPapers = async () => {
     const paperRes = await axios.get(
-      "http://127.0.0.1:8000/reviewer/assigned-papers",
+      "https://jpms-2.onrender.com/reviewer/assigned-papers",
       { headers: { Authorization: `Bearer ${token}` } }
     );
     setPapers(paperRes.data);
@@ -129,7 +129,7 @@ export default function ReviewerDashboard() {
     const fetchDashboard = async () => {
       try {
         setLoading(true);
-        const userRes = await axios.get("http://127.0.0.1:8000/auth/me", {
+        const userRes = await axios.get("https://jpms-2.onrender.com/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setUser({
@@ -159,7 +159,7 @@ export default function ReviewerDashboard() {
   const respondToInvitation = async (paper, decision, reason = "") => {
     try {
       await axios.post(
-        `http://127.0.0.1:8000/reviewer/assignments/${paper.paper_id}/respond`,
+        `https://jpms-2.onrender.com/reviewer/assignments/${paper.paper_id}/respond`,
         { decision, reason: reason.trim() },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -186,7 +186,7 @@ export default function ReviewerDashboard() {
     try {
       showNotification("info", "Downloading...");
       const res = await axios.get(
-        `http://127.0.0.1:8000/reviewer/download-paper/${paperId}`,
+        `https://jpms-2.onrender.com/reviewer/download-paper/${paperId}`,
         {
           headers: { Authorization: `Bearer ${token}` },
           responseType: "blob",
@@ -210,7 +210,7 @@ export default function ReviewerDashboard() {
     try {
       showNotification("info", "Opening PDF...");
       const res = await axios.get(
-        `http://127.0.0.1:8000/reviewer/download-paper/${paperId}`,
+        `https://jpms-2.onrender.com/reviewer/download-paper/${paperId}`,
         {
           headers: { Authorization: `Bearer ${token}` },
           responseType: "blob",
@@ -234,7 +234,7 @@ export default function ReviewerDashboard() {
     if (paper.review_status === "completed") {
         try {
             const res = await axios.get(
-                `http://127.0.0.1:8000/reviewer/my-review/${paper.paper_id}`,
+                `https://jpms-2.onrender.com/reviewer/my-review/${paper.paper_id}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
             const reviewData = res.data;
@@ -254,7 +254,7 @@ export default function ReviewerDashboard() {
   const loadReviewHistory = async () => {
     try {
       const res = await axios.get(
-        "http://127.0.0.1:8000/reviewer/review-history",
+        "https://jpms-2.onrender.com/reviewer/review-history",
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setReviewHistory(res.data);
@@ -281,7 +281,7 @@ export default function ReviewerDashboard() {
     setSubmitting(true);
     try {
       await axios.post(
-        "http://127.0.0.1:8000/reviewer/submit-review",
+        "https://jpms-2.onrender.com/reviewer/submit-review",
         {
           paper_id: selectedPaper.paper_id,
           comments,

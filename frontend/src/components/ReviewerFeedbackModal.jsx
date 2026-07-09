@@ -26,7 +26,7 @@ export default function ReviewerFeedbackModal({ paper, onClose }) {
     const fetchReviews = async () => {
       try {
         const res = await axios.get(
-          `http://127.0.0.1:8000/admin/paper-reviews/${paper.paper_id}`,
+          `https://jpms-2.onrender.com/admin/paper-reviews/${paper.paper_id}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }

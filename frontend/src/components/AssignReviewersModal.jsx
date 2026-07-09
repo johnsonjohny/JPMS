@@ -24,11 +24,11 @@ export default function AssignReviewersModal({ paper, onClose, refreshPapers }) 
       try {
         const [allRes, suggestedRes] = await Promise.all([
           axios.get(
-            "http://127.0.0.1:8000/admin/reviewers",
+            "https://jpms-2.onrender.com/admin/reviewers",
             { headers: { Authorization: `Bearer ${token}` } }
           ),
           axios.get(
-            `http://127.0.0.1:8000/admin/reviewer-suggestions?paper_id=${paper.paper_id}`,
+            `https://jpms-2.onrender.com/admin/reviewer-suggestions?paper_id=${paper.paper_id}`,
             { headers: { Authorization: `Bearer ${token}` } }
           )
         ]);
@@ -75,7 +75,7 @@ export default function AssignReviewersModal({ paper, onClose, refreshPapers }) 
     try {
       const deadlineEndOfDay = `${deadline}T23:59:59`;
       await axios.post(
-        "http://127.0.0.1:8000/admin/assign-reviewers",
+        "https://jpms-2.onrender.com/admin/assign-reviewers",
         {
           paper_id: paper.paper_id,
           reviewer_ids: selectedReviewers,

@@ -51,7 +51,7 @@ export default function MyPapers() {
     const fetchMyPapers = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://127.0.0.1:8000/papers/my", {
+        const res = await axios.get("https://jpms-2.onrender.com/papers/my", {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -70,7 +70,7 @@ export default function MyPapers() {
   const refreshPapers = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await axios.get("http://127.0.0.1:8000/papers/my", {
+      const res = await axios.get("https://jpms-2.onrender.com/papers/my", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setPapers(res.data || []);
@@ -83,7 +83,7 @@ export default function MyPapers() {
     const fetchAuthorInfo = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://127.0.0.1:8000/auth/me", {
+        const res = await axios.get("https://jpms-2.onrender.com/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setAuthorInfo(res.data);
@@ -116,7 +116,7 @@ export default function MyPapers() {
     try {
       const token = localStorage.getItem("token");
       const res = await axios.get(
-        `http://127.0.0.1:8000/papers/download/${paperId}`,
+        `https://jpms-2.onrender.com/papers/download/${paperId}`,
         { headers: { Authorization: `Bearer ${token}` }, responseType: "blob" }
       );
       const url = window.URL.createObjectURL(
@@ -132,7 +132,7 @@ export default function MyPapers() {
     try {
       const token = localStorage.getItem("token");
       const res = await axios.get(
-        `http://127.0.0.1:8000/papers/download/${paperId}`,
+        `https://jpms-2.onrender.com/papers/download/${paperId}`,
         { headers: { Authorization: `Bearer ${token}` }, responseType: "blob" }
       );
       const url = window.URL.createObjectURL(
@@ -197,7 +197,7 @@ export default function MyPapers() {
       formData.append("file", resubmitFile);
 
       await axios.post(
-        `http://127.0.0.1:8000/papers/revise/${resubmitPaper.paper_id}`,
+        `https://jpms-2.onrender.com/papers/revise/${resubmitPaper.paper_id}`,
         formData,
         { headers: { Authorization: `Bearer ${token}` } }
       );

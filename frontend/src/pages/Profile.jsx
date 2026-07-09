@@ -42,7 +42,7 @@ export default function Profile() {
     const fetchProfile = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://127.0.0.1:8000/auth/me", {
+        const res = await axios.get("https://jpms-2.onrender.com/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -71,7 +71,7 @@ export default function Profile() {
       const token = localStorage.getItem("token");
 
       await axios.put(
-        "http://127.0.0.1:8000/auth/me",
+        "https://jpms-2.onrender.com/auth/me",
         {
           full_name: fullName,
           password: password || null, // Only send password if user typed something
